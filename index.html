@@ -2454,21 +2454,40 @@
       grid-column: 2;
       grid-row: 3;
       justify-self: start;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .25rem;
       max-width: 100%;
       margin: 0;
-      border-color: #777;
+      padding: .5rem 0;
+      border: 0;
       color: #fff;
-      transition: background .25s ease, color .25s ease, border-color .25s ease;
     }
-    .contact-panel .contact-note:hover,
-    .contact-panel .contact-note:focus-visible {
-      background: #fff;
-      color: #111;
-      border-color: #fff;
+    .contact-note .contact-label {
+      color: #ccc;
+      font-size: .9375rem;
+      font-weight: 600;
+      line-height: 1.4;
     }
     .contact-note .contact-email {
-      font-size: inherit;
+      max-width: 100%;
+      font-size: clamp(1.375rem, 2.4vw, 2rem);
+      font-weight: 700;
+      line-height: 1.4;
       overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-decoration-color: #999;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+    }
+    .contact-note:hover .contact-email,
+    .contact-note:focus-visible .contact-email {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+    .contact-note:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
     }
     @media (max-width: 1050px) {
       .contact-panel {
@@ -2936,8 +2955,8 @@
             의미 있는 프로젝트를 함께 만들어 갈 기회를 기다립니다.
           </p>
 
-          <a class="contact-note" href="mailto:senah21@naver.com" aria-label="이메일 보내기: senah21@naver.com">
-            <span aria-hidden="true">↗</span>
+          <a class="contact-note" href="mailto:senah21@naver.com">
+            <span class="contact-label">협업 문의</span>
             <span class="contact-email">senah21@naver.com</span>
           </a>
         </div>
