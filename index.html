@@ -2143,99 +2143,114 @@
     }
 
 
-    /* ABOUT: 사진 + 작가 소개, 그 아래 이력 3단 구성 */
-    .about-layout {
-      display: grid !important;
-      grid-template-columns: minmax(230px, 320px) minmax(0, 1fr) !important;
-      column-gap: clamp(36px, 5vw, 80px) !important;
-      row-gap: 52px !important;
-      align-items: start !important;
+    /* 첫 화면의 작가 소개 */
+    .profile-intro {
+      padding: clamp(32px, 5vw, 80px) 0;
     }
-    .about-portrait {
-      grid-column: 1;
-      grid-row: 1;
-      width: 100%;
-      max-width: 320px;
-      margin: 0;
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: center;
+      gap: clamp(32px, 6vw, 96px);
     }
-    .about-portrait img {
+    .profile-portrait {
       display: block;
       width: 100%;
+      max-width: 420px;
       height: auto;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: center;
-      border: 0;
-      border-radius: 0;
-      filter: grayscale(100%);
+      justify-self: end;
     }
-    .about-portrait figcaption {
-      margin-top: 11px;
-      color: #777;
-      font-size: 9px;
+    .profile-copy {
+      min-width: 0;
+      max-width: 680px;
+      container-type: inline-size;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .profile-copy .eyebrow {
+      margin: 0 0 18px;
+      color: #484848;
+      font-size: 15px;
+      letter-spacing: .03em;
+    }
+    .profile-copy h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, 62px);
+      font-size: clamp(22px, 8.3cqi, 62px);
+      font-weight: 780;
+      line-height: 1.22;
+      letter-spacing: -.055em;
+    }
+    .profile-copy h1 span { display: block; }
+    .profile-copy h1 span + span { color: #666; }
+    .profile-copy > p:not(.eyebrow), .profile-bio p {
+      max-width: 32em;
+      margin: 20px 0 0;
+      color: #4e4e4e;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .profile-bio { margin-top: 12px; }
+    .profile-bio summary {
+      width: fit-content;
+      padding: 8px 0;
+      cursor: pointer;
+      font-size: 14px;
       font-weight: 650;
-      letter-spacing: .14em;
     }
-    .about-main {
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
+    .profile-bio p { margin: 8px 0 0; }
+    .results-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 12px 0 26px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      word-break: keep-all;
     }
-    .about-main h2 {
-      font-size: clamp(40px, 5.3vw, 70px);
+    .results-intro h2, #background-title {
+      margin: 0;
+      font-size: clamp(23px, 2.5vw, 36px);
+      line-height: 1.3;
+      letter-spacing: -.045em;
     }
-    .about-main > p { max-width: 750px; }
+    .results-intro p {
+      margin: 10px 0 0;
+      max-width: 47em;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .results-intro .button { flex-shrink: 0; }
+    #background-title { margin-bottom: 30px; }
     .about-side {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: start;
-      gap: 30px !important;
-      min-width: 0;
-      padding-top: 0;
+      gap: 30px;
+      padding: 0;
     }
     .about-side .about-block { min-width: 0; }
-    .about-side .about-block:last-child {
-      border-bottom: 0;
-    }
-    .about-section .approach-grid {
-      margin-top: 55px;
-    }
-    @media (max-width: 900px) and (min-width: 701px) {
-      .about-layout {
-        grid-template-columns: minmax(190px, 270px) minmax(0, 1fr) !important;
-        column-gap: 32px !important;
-        row-gap: 40px !important;
-      }
-      .about-main h2 { font-size: clamp(34px, 4.8vw, 50px); }
-      .about-side { gap: 20px !important; }
-    }
+    .about-side .about-block:last-child { border-bottom: 0; }
+    .about-section .approach-grid { margin-top: 55px; }
     @media (max-width: 700px) {
-      .about-layout {
-        grid-template-columns: minmax(0, 1fr) !important;
-        row-gap: 28px !important;
+      .profile-intro { padding: 22px 0 40px; }
+      .profile-layout { grid-template-columns: 1fr; gap: 24px; }
+      .profile-portrait {
+        width: 100%;
+        max-width: none;
+        height: clamp(200px, 68vw, 370px);
+        object-fit: cover;
+        object-position: center 10%;
       }
-      .about-main {
-        grid-column: 1;
-        grid-row: 1;
-      }
-      .about-main h2 { font-size: clamp(38px, 8.7vw, 56px); }
-      .about-portrait {
-        grid-column: 1;
-        grid-row: 2;
-        max-width: 310px;
-      }
-      .about-side {
-        grid-column: 1;
-        grid-row: 3;
-        display: block !important;
-        padding-top: 15px;
-      }
+      .profile-copy .eyebrow { margin-bottom: 10px; }
+      .profile-copy > p:not(.eyebrow) { margin-top: 14px; }
+      .results-intro { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .about-side { display: block; }
       .about-side .about-block:last-child { border-bottom: 1px solid #c9c9c9; }
       .about-section .approach-grid { margin-top: 40px; }
     }
-
 
     /* READABILITY PASS — body and small text only, large headings and metric figures unchanged */
     .logo { font-size: 15px; }
@@ -2523,8 +2538,8 @@
 
       <div class="nav-right">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#work">WORK</a></li>
           <li><a href="#about">ABOUT</a></li>
+          <li><a href="#work">WORK</a></li>
           <li><a href="#contact">CONTACT</a></li>
         </ul>
 
@@ -2555,42 +2570,25 @@
     <!-- ========================================
          01. HERO
     ========================================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
+    <section class="profile-intro" id="about" aria-labelledby="about-title">
+      <div class="container profile-layout">
+        <img class="profile-portrait" src="assets/about-portrait-bw.jpg"
+             alt="해변에서 카메라를 들고 있는 이혜인 작가의 흑백 사진"
+             width="420" height="560" fetchpriority="high">
 
-        <div class="hero-topline">
-          <span class="status-dot" aria-hidden="true"></span>
-          WRITER · RESEARCHER · STORYTELLER
+        <div class="profile-copy">
+          <p class="eyebrow">방송작가 이혜인</p>
+          <h1 id="about-title">
+            <span>끈질긴 취재로 발견하고,</span>
+            <span>이야기로 연결합니다.</span>
+          </h1>
+          <p>방대한 기록 속에서 핵심 단서를 발견하고, 쉽게 드러나지 않는 목소리를 찾아내는 과정에 관심이 있습니다.</p>
+          <details class="profile-bio">
+            <summary>소개 더 읽기</summary>
+            <p>문예창작과 미디어 기술을 공부하며 글과 영상이 만나는 지점을 탐구해 왔습니다.</p>
+            <p>정확한 자료 조사와 꼼꼼한 검증을 바탕으로 신뢰할 수 있는 콘텐츠를 만들고, 취재한 사실이 시청자에게 설득력 있는 이야기로 전달되도록 구성하는 작가를 지향합니다.</p>
+          </details>
         </div>
-
-        <h1 id="hero-title">
-          <span class="hero-title-line">사실의 조각을 모아,</span>
-          <span class="hero-title-line"><span class="highlight">이야기의 구조</span>를 만듭니다.</span>
-        </h1>
-
-        <div class="hero-bottom">
-          <p class="hero-description">
-            안녕하세요, 작가 <strong>이혜인</strong>입니다.<br>
-            빠르고 정확한 데이터 교차 검증과 집요한 섭외를 바탕으로,
-            객관적인 사실 위에 깊이 있는 방송 이야기를 기획합니다.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">
-              작업 살펴보기 <span class="button-arrow" aria-hidden="true">↘</span>
-            </a>
-            <a class="button button-secondary" href="#about">
-              작가 소개 <span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-index">
-          <span>PORTFOLIO</span>
-          <span>FACT · PEOPLE · STORY</span>
-          <span>SEOUL, KOREA</span>
-        </div>
-
       </div>
     </section>
 
@@ -2599,6 +2597,15 @@
     ========================================= -->
     <section class="numbers" aria-label="주요 업무 성과">
       <div class="container">
+        <div class="results-intro">
+          <div>
+            <h2>사실의 조각을 모아, 이야기의 구조를 만듭니다.</h2>
+            <p>빠르고 정확한 데이터 교차 검증과 집요한 섭외를 바탕으로, 객관적인 사실 위에 깊이 있는 방송 이야기를 기획합니다.</p>
+          </div>
+          <a class="button button-primary" href="#work">
+            작업 살펴보기 <span class="button-arrow" aria-hidden="true">↘</span>
+          </a>
+        </div>
         <div class="number-grid">
 
           <div class="number-item">
@@ -2813,92 +2820,65 @@
     <!-- ========================================
          03. ABOUT
     ========================================= -->
-    <section class="about-section" id="about" aria-labelledby="about-title">
+    <section class="about-section" id="background" aria-labelledby="background-title">
       <div class="container">
+        <h2 id="background-title">작가 이력</h2>
+        <div class="about-side">
 
-        <div class="about-layout">
-
-          <figure class="about-portrait">
-            <img src="assets/about-portrait-bw.jpg"
-                 alt="해변에서 카메라를 들고 있는 이혜인 작가의 흑백 사진"
-                 width="420" height="560" loading="lazy" decoding="async">
-            <figcaption>PORTRAIT / LEE HYEIN</figcaption>
-          </figure>
-
-          <div class="about-main">
-            <p class="eyebrow">About Me</p>
-
-            <h2 id="about-title">
-              <span class="about-title-line">끈질긴 취재로 발견하고,</span>
-              <span class="highlight about-title-line">이야기로 연결합니다.</span>
-            </h2>
-
+          <div class="about-block">
+            <div class="about-block-header">
+              <h3>Education</h3>
+              <span class="block-label">학력</span>
+            </div>
             <p>
-              방대한 기록 속에서 핵심 단서를 발견하고, 쉽게 드러나지 않는 목소리를 찾아내는 과정에 관심이 있습니다.<br>
-              문예창작과 미디어 기술을 공부하며 글과 영상이 만나는 지점을 탐구해 왔습니다.
-              <br><br>
-              정확한 자료 조사와 꼼꼼한 검증을 바탕으로 신뢰할 수 있는 콘텐츠를 만들고,<br>
-              취재한 사실이 시청자에게 설득력 있는 이야기로 전달되도록 구성하는 작가를 지향합니다.
+              <span class="about-highlight">명지대학교</span><br>
+              미디어앤아트테크놀로지학과<br>
+              2025.03 — 2027.02 · 졸업 예정
+            </p>
+            <p style="margin-top: 12px;">
+              <span class="about-highlight">명지전문대학교</span><br>
+              문예창작학과<br>
+              2020.03 — 2025.02· 졸업<br>
+              글쓰기와 스토리텔링을 바탕으로
+              활자와 영상 콘텐츠의 접점을 탐구합니다.
             </p>
           </div>
 
-          <div class="about-side">
-
-            <div class="about-block">
-              <div class="about-block-header">
-                <h3>Education</h3>
-                <span class="block-label">학력</span>
-              </div>
-              <p>
-                <span class="about-highlight">명지대학교</span><br>
-                미디어앤아트테크놀로지학과<br>
-                2025.03 — 2027.02 · 졸업 예정
-              </p>
-              <p style="margin-top: 12px;">
-                <span class="about-highlight">명지전문대학교</span><br>
-                문예창작학과<br>
-                2020.03 — 2025.02· 졸업<br>
-                글쓰기와 스토리텔링을 바탕으로
-                활자와 영상 콘텐츠의 접점을 탐구합니다.
-              </p>
+          <div class="about-block">
+            <div class="about-block-header">
+              <h3>Additional Project</h3>
+              <span class="block-label">교내 프로젝트</span>
             </div>
-
-            <div class="about-block">
-              <div class="about-block-header">
-                <h3>Additional Project</h3>
-                <span class="block-label">교내 프로젝트</span>
-              </div>
-              <p>
-                <span class="about-highlight">AKA · 디지털 아트 아카이빙 서비스</span><br>
-                2025 — 2026
-              </p>
-              <p style="margin-top: 10px;">
-                독서 기록과 콘텐츠 아카이빙을 중심으로 디지털 서비스의
-                기획 및 사용자 경험을 탐구한 프로젝트입니다.
-              </p>
-            </div>
-
-            <div class="about-block">
-              <div class="about-block-header">
-                <h3>Tools & Skills</h3>
-                <span class="block-label">활용 도구</span>
-              </div>
-              <p>
-                자료 관리부터 문서 작성, 콘텐츠 기획까지 작업의 성격에
-                맞는 도구를 활용합니다.
-              </p>
-
-              <div class="skill-list">
-                <span class="skill-tag">한글 HWP · 상급</span>
-                <span class="skill-tag">Excel · 중급</span>
-                <span class="skill-tag">Word · 중급</span>
-                <span class="skill-tag">PowerPoint · 중급</span>
-                <span class="skill-tag">Figma · 중급</span>
-                <span class="skill-tag">Premiere Pro · 초급</span>
-              </div>
-            </div>
-
+            <p>
+              <span class="about-highlight">AKA · 디지털 아트 아카이빙 서비스</span><br>
+              2025 — 2026
+            </p>
+            <p style="margin-top: 10px;">
+              독서 기록과 콘텐츠 아카이빙을 중심으로 디지털 서비스의
+              기획 및 사용자 경험을 탐구한 프로젝트입니다.
+            </p>
           </div>
+
+          <div class="about-block">
+            <div class="about-block-header">
+              <h3>Tools & Skills</h3>
+              <span class="block-label">활용 도구</span>
+            </div>
+            <p>
+              자료 관리부터 문서 작성, 콘텐츠 기획까지 작업의 성격에
+              맞는 도구를 활용합니다.
+            </p>
+
+            <div class="skill-list">
+              <span class="skill-tag">한글 HWP · 상급</span>
+              <span class="skill-tag">Excel · 중급</span>
+              <span class="skill-tag">Word · 중급</span>
+              <span class="skill-tag">PowerPoint · 중급</span>
+              <span class="skill-tag">Figma · 중급</span>
+              <span class="skill-tag">Premiere Pro · 초급</span>
+            </div>
+          </div>
+
         </div>
 
         <div class="approach-grid">
@@ -3048,8 +3028,6 @@
           {opacity: 1, transform: "translateY(0)"}
         ], {duration, delay, easing, fill: "backwards"});
       }
-      const heroEls = document.querySelectorAll(".hero-topline, .hero-title-line, .hero-description, .hero-actions, .hero-index");
-      heroEls.forEach((el, i) => reveal(el, i * 85, i === 1 || i === 2 ? 26 : 15, 850));
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
@@ -3065,7 +3043,7 @@
         [".project-card .project-meta, .project-card .project-content h3, .project-card .project-description", 70],
         [".project-stats", 110],
         [".project-footer", 0],
-        [".about-portrait, .about-main", 0],
+        [".results-intro", 0],
         [".about-side .about-block", 85],
         [".approach-item", 70],
         [".contact-panel > .eyebrow, .contact-panel > h2, .contact-panel > p, .contact-note", 65]
